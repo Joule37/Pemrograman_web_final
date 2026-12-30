@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0a12" />
+  <title>Login — FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="FlipPlay beranda">
+      <span class="brand-mark">F<span>✦</span></span>
+      <span>flip<span class="brand-light">play</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="index.html">Discover</a>
+      <a href="creator.html" data-creator-only hidden>Creator Studio</a>
+    </nav>
+    <div id="nav-auth-area" class="nav-auth-area"></div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="eyebrow"><span class="sparkle">✦</span> WELCOME BACK</div>
+      <h1 id="login-title">Login ke <span class="gradient-text">FlipPlay</span></h1>
+      <p class="auth-subtitle">Masuk untuk menyimpan koleksi pribadi atau mengelola konten di Creator Studio.</p>
+
+      <div id="login-banner" class="alert-banner" role="alert" hidden></div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required />
+          <p class="field-error" data-error-for="email" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required />
+          <p class="field-error" data-error-for="password" hidden></p>
+        </div>
+
+        <button id="login-submit" class="hero-cta auth-submit" type="submit">
+          <span>Login sekarang</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Belum punya akun? <a href="register.html">Daftar di sini</a>
+      </p>
+
+      <div class="demo-accounts">
+        <div class="demo-accounts-title">Akun Demo (Hasil Seeder)</div>
+        <div class="demo-account-grid">
+          <button type="button" class="demo-fill-btn" data-email="vibeexplorer@flipplay.test" data-password="password123">
+            <strong>User</strong>
+            <span>vibeexplorer@flipplay.test</span>
+          </button>
+          <button type="button" class="demo-fill-btn" data-email="creator@flipplay.test" data-password="creator123">
+            <strong>Creator</strong>
+            <span>creator@flipplay.test</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">F<span>✦</span></span>
+      <span>flip<span class="brand-light">play</span></span>
+    </a>
+    <p>Made for every mood, every universe. <span>✦</span></p>
+    <span class="footer-credit">JWT AUTH · FLIPPLAY API</span>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const { apiFetch, saveSession, isAuthenticated } = window.FlipPlayAPI;
+    const { syncNavbar, setButtonLoading, clearFormErrors, applyFieldErrors, showBanner, showToast } = window.FlipPlayUI;
+
+    syncNavbar('login');
+
+    const form = document.getElementById('login-form');
+    const submitBtn = document.getElementById('login-submit');
+    const banner = document.getElementById('login-banner');
+
+    // Tampilkan pesan kontekstual berdasarkan query string redirect.
+    const params = new URLSearchParams(window.location.search);
+    const reason = params.get('reason');
+    if (params.get('registered') === '1') {
+      showBanner(banner, 'Registrasi berhasil! Silakan login menggunakan akun baru Anda.', 'success');
+    } else if (reason === 'expired') {
+      showBanner(banner, 'Sesi Anda telah berakhir atau token tidak valid (401). Silakan login kembali.', 'warning');
+    } else if (reason === 'auth') {
+      showBanner(banner, 'Silakan login terlebih dahulu untuk mengakses halaman Creator Studio.', 'warning');
+    } else if (reason === 'forbidden') {
+      showBanner(banner, 'Akses ditolak (403). Creator Studio hanya dapat diakses oleh pengguna dengan role creator.', 'error');
+    } else if (reason === 'loggedout') {
+      showBanner(banner, 'Anda telah logout. Token sesi berhasil dihapus.', 'success');
+    } else if (isAuthenticated()) {
+      showBanner(banner, 'Anda sudah login. Anda dapat kembali ke halaman utama atau masuk dengan akun lain.', 'info');
+    }
+
+    // Tombol cepat untuk mengisi akun demo saat pengujian.
+    document.querySelectorAll('.demo-fill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('email').value = btn.dataset.email;
+        document.getElementById('password').value = btn.dataset.password;
+        clearFormErrors(form);
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearFormErrors(form);
+      showBanner(banner, '');
+
+      const email = form.email.value.trim();
+      const password = form.password.value;
+
+      setButtonLoading(submitBtn, true, 'Sedang login...');
+      try {
+        // Menggunakan skipAuth & skipAuthRedirect agar 401 "email/password salah"
+        // ditampilkan di form dan tidak memicu redirect "sesi berakhir".
+        const result = await apiFetch('/auth/login', {
+          method: 'POST',
+          skipAuth: true,
+          skipAuthRedirect: true,
+          body: JSON.stringify({ email, password }),
+        });
+
+        saveSession({
+          token: result.token,
+          user: result.user,
+        });
+
+        showToast(`Selamat datang, ${result.user?.name || 'User'}!`, 'success', 2500);
+        window.setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 400);
+      } catch (error) {
+        if (error.status === 422) {
+          const hasFieldError = applyFieldErrors(form, error.errors);
+          if (!hasFieldError) {
+            showBanner(banner, error.message, 'error');
+          } else {
+            showBanner(banner, 'Mohon periksa kembali email dan password yang Anda masukkan.', 'error');
+          }
+        } else if (error.status === 401) {
+          showBanner(banner, error.message || 'Email atau password salah.', 'error');
+        } else {
+          showBanner(banner, error.message || 'Gagal melakukan login. Coba lagi.', 'error');
+        }
+      } finally {
+        setButtonLoading(submitBtn, false);
+      }
+    });
+  </script>
+</body>
+</html>

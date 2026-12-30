@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0a12" />
+  <title>Register — FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="FlipPlay beranda">
+      <span class="brand-mark">F<span>✦</span></span>
+      <span>flip<span class="brand-light">play</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="index.html">Discover</a>
+      <a href="creator.html" data-creator-only hidden>Creator Studio</a>
+    </nav>
+    <div id="nav-auth-area" class="nav-auth-area"></div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="register-title">
+      <div class="eyebrow"><span class="sparkle">✦</span> CREATE ACCOUNT</div>
+      <h1 id="register-title">Daftar <span class="gradient-text">FlipPlay</span></h1>
+      <p class="auth-subtitle">Buat akun baru dengan role <strong>user</strong> untuk menjelajahi dan menyimpan konten favoritmu.</p>
+
+      <div id="register-banner" class="alert-banner" role="alert" hidden></div>
+
+      <form id="register-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="name">Nama Lengkap</label>
+          <input id="name" name="name" type="text" placeholder="Contoh: Raka Pratama" autocomplete="name" required />
+          <p class="field-error" data-error-for="name" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required />
+          <p class="field-error" data-error-for="email" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Minimal 8 karakter" autocomplete="new-password" required />
+          <p class="field-error" data-error-for="password" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="password_confirmation">Konfirmasi Password</label>
+          <input id="password_confirmation" name="password_confirmation" type="password" placeholder="Ulangi password" autocomplete="new-password" required />
+          <p class="field-error" data-error-for="password_confirmation" hidden></p>
+        </div>
+
+        <button id="register-submit" class="hero-cta auth-submit" type="submit">
+          <span>Buat akun</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Sudah punya akun? <a href="login.html">Login di sini</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">F<span>✦</span></span>
+      <span>flip<span class="brand-light">play</span></span>
+    </a>
+    <p>Made for every mood, every universe. <span>✦</span></p>
+    <span class="footer-credit">JWT AUTH · FLIPPLAY API</span>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const { apiFetch } = window.FlipPlayAPI;
+    const { syncNavbar, setButtonLoading, clearFormErrors, applyFieldErrors, showBanner, showToast } = window.FlipPlayUI;
+
+    syncNavbar('register');
+
+    const form = document.getElementById('register-form');
+    const submitBtn = document.getElementById('register-submit');
+    const banner = document.getElementById('register-banner');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearFormErrors(form);
+      showBanner(banner, '');
+
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        password: form.password.value,
+        password_confirmation: form.password_confirmation.value,
+      };
+
+      setButtonLoading(submitBtn, true, 'Mendaftarkan akun...');
+      try {
+        await apiFetch('/auth/register', {
+          method: 'POST',
+          skipAuth: true,
+          skipAuthRedirect: true,
+          body: JSON.stringify(payload),
+        });
+
+        showToast('Registrasi berhasil! Silakan login.', 'success', 2500);
+        window.setTimeout(() => {
+          window.location.href = 'login.html?registered=1';
+        }, 450);
+      } catch (error) {
+        if (error.status === 422) {
+          const hasFieldError = applyFieldErrors(form, error.errors);
+          showBanner(
+            banner,
+            hasFieldError
+              ? 'Periksa kembali kolom yang ditandai merah di bawah.'
+              : error.message,
+            'error'
+          );
+        } else {
+          showBanner(banner, error.message || 'Gagal mendaftarkan akun. Coba lagi.', 'error');
+        }
+      } finally {
+        setButtonLoading(submitBtn, false);
+      }
+    });
+  </script>
+</body>
+</html>

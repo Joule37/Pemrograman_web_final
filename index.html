@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0a12" />
+  <title>The Vibe Grid — FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="FlipPlay beranda">
+      <span class="brand-mark">F<span>✦</span></span>
+      <span>flip<span class="brand-light">play</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a class="active" href="#discover">Discover</a>
+      <a href="#about">About</a>
+      <a href="creator.html" data-creator-only hidden>Creator Studio</a>
+    </nav>
+    <div id="nav-auth-area" class="nav-auth-area"></div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="about">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL ENTERTAINMENT UNIVERSE</div>
+        <h1>Find your<br /><span class="gradient-text">next vibe.</span></h1>
+        <p class="hero-description">One grid. Endless worlds. Discover anime, movies, and series curated from the FlipPlay Laravel API — match your mood and build your personal collection.</p>
+        <div class="hero-actions">
+          <a class="hero-cta" href="#discover">Explore the grid <span>↓</span></a>
+          <a class="hero-cta hero-cta-secondary" href="creator.html" data-creator-only hidden>Open Creator Studio <span>↗</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="note-avatars"><i>✦</i><i>◈</i><i>✧</i></span>
+          <span>Curated by your <strong>current aura</strong></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Dekorasi kartu anime">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="art-chip chip-top">✦ MOOD MATCHING</div>
+        <div class="art-poster poster-back"><span>STORIES<br />THAT STAY</span></div>
+        <div class="art-poster poster-front">
+          <div class="poster-glow"></div>
+          <span class="poster-kicker">YOUR NEXT CHAPTER</span>
+          <span class="poster-title">FEEL<br />EVERY<br /><em>THING.</em></span>
+          <span class="poster-footer">FLIPPLAY ORIGINAL ✦</span>
+        </div>
+        <div class="floating-bubble bubble-left">☄ <span>High energy</span></div>
+        <div class="floating-bubble bubble-right">♡ <span>Made for you</span></div>
+        <div class="art-chip chip-bottom"><span class="pulse"></span> THE VIBE IS YOURS</div>
+      </div>
+    </section>
+
+    <section class="discover-section" id="discover">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="sparkle">✦</span> THE DISCOVERY FEED</div>
+          <h2>The Vibe <span class="gradient-text">Grid</span></h2>
+          <p class="section-subtitle">What are we feeling today?</p>
+        </div>
+        <div class="live-badge"><span class="online-dot"></span> LIVE FROM FLIPPLAY API</div>
+      </div>
+
+      <div class="search-row">
+        <label class="search-box" for="search-input">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search your next favorite..." autocomplete="off" />
+          <kbd>⌘ K</kbd>
+          <button id="clear-search" class="clear-search" type="button" aria-label="Hapus pencarian" hidden>×</button>
+        </label>
+        <button id="collection-filter-btn" class="refresh-button" type="button" title="Tampilkan koleksi pribadi" hidden>
+          <span aria-hidden="true">♡</span>
+          <span class="refresh-label">Koleksi Saya</span>
+        </button>
+        <button id="refresh-button" class="refresh-button" type="button" title="Muat ulang data">
+          <span aria-hidden="true">↻</span>
+          <span class="refresh-label">Refresh</span>
+        </button>
+      </div>
+
+      <div class="aura-heading">
+        <span class="aura-icon">◉</span>
+        <span>CHOOSE YOUR AURA</span>
+        <span class="aura-line"></span>
+        <span class="aura-hint">Filter by feeling</span>
+      </div>
+      <div class="aura-list" id="aura-list" role="group" aria-label="Filter aura">
+        <button class="aura-button active" data-aura="all" type="button"><span>✦</span> All vibes</button>
+        <button class="aura-button energy" data-aura="energy" type="button"><span>⚡</span> High Energy</button>
+        <button class="aura-button melancholy" data-aura="melancholy" type="button"><span>☾</span> Melancholy</button>
+        <button class="aura-button binge" data-aura="binge" type="button"><span>◷</span> Binge Mode</button>
+      </div>
+
+      <div class="results-toolbar">
+        <p id="results-label">Finding your next favorite<span class="loading-dots">...</span></p>
+        <span class="sort-label">HANDPICKED FROM DATABASE <span>✧</span></span>
+      </div>
+
+      <div id="loading-state" class="status-panel">
+        <div class="loader-orbit"><span></span></div>
+        <h3>Gathering good vibes<span class="loading-dots">...</span></h3>
+        <p>Mengambil katalog media terbaru dari backend FlipPlay API.</p>
+      </div>
+
+      <div id="error-state" class="status-panel error-panel" hidden>
+        <div class="error-icon">!</div>
+        <h3>Oops, gagal memuat konten.</h3>
+        <p id="error-message">Tidak dapat memuat data dari server. Pastikan backend Laravel berjalan dan CORS sudah dikonfigurasi.</p>
+        <button id="retry-button" class="hero-cta" type="button">Coba lagi <span>↻</span></button>
+      </div>
+
+      <div id="empty-state" class="status-panel" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3>Belum ada konten ditemukan.</h3>
+        <p id="empty-message">Coba kata kunci lain atau pilih aura yang berbeda.</p>
+        <button id="reset-filters" class="text-button" type="button">Reset filters ↗</button>
+      </div>
+
+      <div id="anime-grid" class="anime-grid" aria-live="polite"></div>
+
+      <div class="load-more-wrap">
+        <p id="grid-footnote">A little inspiration for your next watch.</p>
+        <div id="pagination-controls" class="pagination-controls" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#top">
+      <span class="brand-mark">F<span>✦</span></span>
+      <span>flip<span class="brand-light">play</span></span>
+    </a>
+    <p>Made for every mood, every universe. <span>✦</span></p>
+    <span class="footer-credit">POWERED BY LARAVEL REST API</span>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    const { apiFetch, isAuthenticated, escapeHTML, safeUrl } = window.FlipPlayAPI;
+    const { syncNavbar, showToast, setButtonLoading } = window.FlipPlayUI;
+
+    syncNavbar('index');
+
+    const state = {
+      media: [],
+      meta: null,
+      page: 1,
+      aura: 'all',
+      query: '',
+      showingCollection: false,
+      collectionIds: new Set(),
+      searchTimer: null,
+    };
+
+    const grid = document.getElementById('anime-grid');
+    const loadingState = document.getElementById('loading-state');
+    const errorState = document.getElementById('error-state');
+    const emptyState = document.getElementById('empty-state');
+    const emptyMessage = document.getElementById('empty-message');
+    const errorMessage = document.getElementById('error-message');
+    const searchInput = document.getElementById('search-input');
+    const clearSearch = document.getElementById('clear-search');
+    const resultsLabel = document.getElementById('results-label');
+    const paginationControls = document.getElementById('pagination-controls');
+    const gridFootnote = document.getElementById('grid-footnote');
+    const collectionFilterBtn = document.getElementById('collection-filter-btn');
+
+    if (isAuthenticated()) {
+      collectionFilterBtn.hidden = false;
+    }
+
+    function setViewState(view) {
+      loadingState.hidden = view !== 'loading';
+      errorState.hidden = view !== 'error';
+      emptyState.hidden = view !== 'empty';
+      grid.hidden = view !== 'grid';
+      if (view !== 'grid') {
+        paginationControls.hidden = true;
+      }
+    }
+
+    function renderPoster(item) {
+      const url = safeUrl(item.image_url);
+      const title = escapeHTML(item.title || 'Untitled');
+      if (url) {
+        return `<img class="anime-poster" src="${escapeHTML(url)}" alt="Poster ${title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="poster-fallback" style="display:none"><span>${escapeHTML((item.type || 'media').toUpperCase())}</span><strong>${title}</strong></div>`;
+      }
+      return `<div class="poster-fallback"><span>${escapeHTML((item.type || 'media').toUpperCase())}</span><strong>${title}</strong></div>`;
+    }
+
+    function renderCards(items) {
+      if (!items.length) {
+        emptyMessage.textContent = state.showingCollection
+          ? 'Koleksi pribadi Anda masih kosong. Klik tombol ♡ pada konten untuk menyimpannya.'
+          : 'Coba kata kunci lain atau pilih aura yang berbeda.';
+        resultsLabel.innerHTML = '<strong>0</strong> konten ditemukan';
+        gridFootnote.textContent = 'Your next favorite is out there somewhere.';
+        setViewState('empty');
+        return;
+      }
+
+      const authed = isAuthenticated();
+      const total = state.meta?.total ?? items.length;
+      const startIndex = state.meta?.from ?? 1;
+
+      resultsLabel.innerHTML = state.showingCollection
+        ? `<strong>${items.length}</strong> konten di koleksi pribadi Anda`
+        : `<strong>${total}</strong> ${total === 1 ? 'konten' : 'konten'} tersedia di FlipPlay`;
+
+      grid.innerHTML = items.map((item, idx) => {
+        const title = escapeHTML(item.title || 'Untitled');
+        const synopsis = escapeHTML(item.synopsis || 'Belum ada sinopsis.');
+        const score = item.score !== null && item.score !== undefined ? Number(item.score).toFixed(1) : '—';
+        const episodes = item.episodes ? `${item.episodes} eps` : '—';
+        const typeLabel = escapeHTML((item.type || 'media').toUpperCase());
+        const genres = Array.isArray(item.genres) && item.genres.length
+          ? item.genres.slice(0, 2).map((g) => `<span class="genre-tag">${escapeHTML(g)}</span>`).join('')
+          : `<span class="genre-tag">${typeLabel}</span>`;
+        const externalUrl = safeUrl(item.external_url) || safeUrl(item.image_url) || '#discover';
+        const linkAttrs = externalUrl !== '#discover' ? 'target="_blank" rel="noopener noreferrer"' : '';
+        const isSaved = state.collectionIds.has(item.id);
+        const rankNum = String(startIndex + idx).padStart(2, '0');
+
+        const saveBtn = authed
+          ? `<button type="button" class="card-save-btn${isSaved ? ' saved' : ''}" data-collection-id="${item.id}" title="${isSaved ? 'Hapus dari koleksi' : 'Simpan ke koleksi'}" aria-label="${isSaved ? 'Hapus dari koleksi' : 'Simpan ke koleksi'}">${isSaved ? '♥' : '♡'}</button>`
+          : '';
+
+        return `
+          <article class="anime-card" style="--card-index:${idx}">
+            <div class="poster-link">
+              ${renderPoster(item)}
+              <span class="poster-overlay"></span>
+              <span class="rank-badge">#${rankNum}</span>
+              <span class="score-badge">★ ${score}</span>
+              ${saveBtn}
+            </div>
+            <div class="card-content">
+              <div class="card-meta">
+                <span>${typeLabel}</span>
+                <span class="meta-dot">•</span>
+                <span>${escapeHTML(episodes)}</span>
+                <span class="meta-dot">•</span>
+                <span>${escapeHTML(item.aura || 'all')}</span>
+              </div>
+              <h3 title="${title}">${title}</h3>
+              <p class="card-synopsis">${synopsis}</p>
+              <div class="card-bottom">
+                <div class="genre-list">${genres}</div>
+                <a class="card-arrow" href="${escapeHTML(externalUrl)}" ${linkAttrs} aria-label="Buka ${title}">↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      setViewState('grid');
+      renderPagination();
+      gridFootnote.textContent = state.showingCollection
+        ? `Menampilkan ${items.length} item koleksi pribadi Anda.`
+        : `Menampilkan ${items.length} dari ${total} konten FlipPlay.`;
+    }
+
+    function renderPagination() {
+      if (state.showingCollection || !state.meta || state.meta.last_page <= 1) {
+        paginationControls.hidden = true;
+        paginationControls.innerHTML = '';
+        return;
+      }
+
+      const { current_page: currentPage, last_page: lastPage } = state.meta;
+      paginationControls.hidden = false;
+      paginationControls.innerHTML = `
+        <button type="button" class="load-more" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}>← Prev</button>
+        <span class="pagination-info">Halaman <strong>${currentPage}</strong> / ${lastPage}</span>
+        <button type="button" class="load-more" data-page="${currentPage + 1}" ${currentPage >= lastPage ? 'disabled' : ''}>Next →</button>
+      `;
+    }
+
+    async function loadUserCollectionIds() {
+      if (!isAuthenticated()) {
+        state.collectionIds = new Set();
+        return [];
+      }
+      const res = await apiFetch('/users/me/collection');
+      const items = Array.isArray(res?.user?.collection) ? res.user.collection : [];
+      state.collectionIds = new Set(items.map((item) => item.id));
+      return items;
+    }
+
+    async function fetchMedia() {
+      setViewState('loading');
+      resultsLabel.innerHTML = 'Memuat katalog dari FlipPlay API<span class="loading-dots">...</span>';
+
+      try {
+        if (state.showingCollection) {
+          const collectionItems = await loadUserCollectionIds();
+          state.media = collectionItems;
+          state.meta = { total: collectionItems.length, current_page: 1, last_page: 1, from: 1 };
+          renderCards(collectionItems);
+          return;
+        }
+
+        const params = new URLSearchParams();
+        params.set('page', String(state.page));
+        if (state.query) params.set('search', state.query);
+        if (state.aura && state.aura !== 'all') params.set('aura', state.aura);
+
+        const payload = await apiFetch(`/media?${params.toString()}`, { skipAuth: true });
+        state.media = Array.isArray(payload?.data) ? payload.data : [];
+        state.meta = payload?.meta || null;
+
+        if (isAuthenticated()) {
+          // Muat ID koleksi tanpa menggagalkan tampilan katalog publik jika token sudah habis.
+          try {
+            const res = await apiFetch('/users/me/collection', { skipAuthRedirect: true });
+            const items = Array.isArray(res?.user?.collection) ? res.user.collection : [];
+            state.collectionIds = new Set(items.map((i) => i.id));
+          } catch {
+            state.collectionIds = new Set();
+          }
+        }
+
+        renderCards(state.media);
+      } catch (error) {
+        if (error.status === 401 && state.showingCollection) {
+          return; // sudah ditangani handleExpiredSession()
+        }
+        errorMessage.textContent = error.message || 'Gagal memuat data dari API.';
+        resultsLabel.textContent = 'Terjadi gangguan saat memuat data';
+        setViewState('error');
+      }
+    }
+
+    // Event: toggle simpan/hapus koleksi pribadi (protected route).
+    grid.addEventListener('click', async (event) => {
+      const btn = event.target.closest('[data-collection-id]');
+      if (!btn) return;
+      const mediaId = Number(btn.dataset.collectionId);
+      const alreadySaved = state.collectionIds.has(mediaId);
+
+      btn.disabled = true;
+      try {
+        if (alreadySaved) {
+          await apiFetch(`/my-collection/${mediaId}`, { method: 'DELETE' });
+          state.collectionIds.delete(mediaId);
+          showToast('Dihapus dari koleksi pribadi.', 'info', 2500);
+          if (state.showingCollection) {
+            state.media = state.media.filter((item) => item.id !== mediaId);
+            renderCards(state.media);
+            return;
+          }
+        } else {
+          await apiFetch(`/my-collection/${mediaId}`, { method: 'POST' });
+          state.collectionIds.add(mediaId);
+          showToast('Ditambahkan ke koleksi pribadi!', 'success', 2500);
+        }
+        btn.classList.toggle('saved', !alreadySaved);
+        btn.textContent = !alreadySaved ? '♥' : '♡';
+        btn.title = !alreadySaved ? 'Hapus dari koleksi' : 'Simpan ke koleksi';
+      } catch (error) {
+        if (error.status !== 401) {
+          showToast(error.message || 'Gagal memperbarui koleksi.', 'error');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Event: pagination.
+    paginationControls.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-page]');
+      if (!btn || btn.disabled) return;
+      state.page = Number(btn.dataset.page);
+      fetchMedia();
+      document.getElementById('discover').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Event: pencarian dengan debounce.
+    searchInput.addEventListener('input', (event) => {
+      const value = event.target.value.trim();
+      clearSearch.hidden = value.length === 0;
+      window.clearTimeout(state.searchTimer);
+      state.searchTimer = window.setTimeout(() => {
+        state.query = value;
+        state.page = 1;
+        state.showingCollection = false;
+        collectionFilterBtn.classList.remove('active-toggle');
+        fetchMedia();
+      }, 300);
+    });
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      state.query = '';
+      state.page = 1;
+      clearSearch.hidden = true;
+      fetchMedia();
+      searchInput.focus();
+    });
+
+    // Event: filter aura.
+    document.getElementById('aura-list').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-aura]');
+      if (!button) return;
+      state.aura = button.dataset.aura;
+      state.page = 1;
+      state.showingCollection = false;
+      collectionFilterBtn.classList.remove('active-toggle');
+      document.querySelectorAll('.aura-button').forEach((item) => item.classList.toggle('active', item === button));
+      fetchMedia();
+    });
+
+    // Event: toggle koleksi pribadi.
+    collectionFilterBtn.addEventListener('click', () => {
+      state.showingCollection = !state.showingCollection;
+      collectionFilterBtn.classList.toggle('active-toggle', state.showingCollection);
+      state.page = 1;
+      fetchMedia();
+    });
+
+    // Event: refresh & retry.
+    const refreshBtn = document.getElementById('refresh-button');
+    refreshBtn.addEventListener('click', async () => {
+      setButtonLoading(refreshBtn, true, 'Muat...');
+      try {
+        await fetchMedia();
+      } finally {
+        setButtonLoading(refreshBtn, false);
+      }
+    });
+
+    document.getElementById('retry-button').addEventListener('click', fetchMedia);
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      state.aura = 'all';
+      state.query = '';
+      state.page = 1;
+      state.showingCollection = false;
+      searchInput.value = '';
+      clearSearch.hidden = true;
+      collectionFilterBtn.classList.remove('active-toggle');
+      document.querySelectorAll('.aura-button').forEach((item) => item.classList.toggle('active', item.dataset.aura === 'all'));
+      fetchMedia();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchInput.focus();
+      }
+      if (event.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        state.query = '';
+        state.page = 1;
+        clearSearch.hidden = true;
+        fetchMedia();
+      }
+    });
+
+    fetchMedia();
+  </script>
+</body>
+</html>
